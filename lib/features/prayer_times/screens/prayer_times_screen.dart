@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moflyhoon/features/prayer_times/viewmodels/prayer_times_cubit.dart';
 import 'package:moflyhoon/features/prayer_times/viewmodels/prayer_times_state.dart';
+import 'package:moflyhoon/core/navigation/app_navigator.dart';
 
 class PrayerTimesScreen extends StatelessWidget {
   const PrayerTimesScreen({super.key});
@@ -22,7 +23,7 @@ class PrayerTimesScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.arrow_forward, color: Colors.white),
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => AppNavigator.pop(context),
           ),
         ],
       ),

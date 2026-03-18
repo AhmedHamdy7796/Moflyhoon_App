@@ -17,7 +17,7 @@ import 'package:moflyhoon/features/duas/repositories/duas_repository.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await QuranLibrary().init();
+  await QuranLibrary.init();
   final apiService = ApiService();
   final azkarRepository = AzkarRepository(apiService);
   final prayerTimesRepository = PrayerTimesRepository(apiService);

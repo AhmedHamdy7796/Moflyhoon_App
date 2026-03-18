@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:moflyhoon/core/navigation/app_navigator.dart';
 import 'package:moflyhoon/core/widgets/custom_card.dart';
 import '../viewmodels/statistics_cubit.dart';
 import '../viewmodels/statistics_state.dart';
@@ -17,6 +18,10 @@ class StatisticsScreen extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () => AppNavigator.pop(context),
+        ),
       ),
       body: BlocBuilder<StatisticsCubit, StatisticsState>(
         builder: (context, state) {

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:moflyhoon/features/home/screens/home_screen.dart';
 import 'package:moflyhoon/features/more/screens/more_screen.dart';
 import 'package:moflyhoon/features/quran/screens/quran_list_screen.dart';
-import 'package:moflyhoon/features/statistics/screens/statistics_screen.dart';
 import 'package:moflyhoon/features/prayer_times/screens/prayer_times_screen.dart';
 import 'package:moflyhoon/features/tasbih/screens/tasbih_screen.dart';
 

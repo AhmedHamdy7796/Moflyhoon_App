@@ -4,13 +4,7 @@ import 'package:moflyhoon/core/widgets/custom_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moflyhoon/features/tasbih/viewmodels/tasbih_cubit.dart';
 import 'package:moflyhoon/features/tasbih/viewmodels/tasbih_state.dart';
-import 'package:moflyhoon/features/tasbih/screens/tasbih_screen.dart';
-import 'package:moflyhoon/features/azkar/screens/azkar_list_screen.dart';
-import 'package:moflyhoon/features/prayer_times/screens/prayer_times_screen.dart';
-import 'package:moflyhoon/features/duas/screens/duas_screen.dart';
-import 'package:moflyhoon/features/quran/screens/quran_list_screen.dart';
-import 'package:moflyhoon/features/statistics/screens/statistics_screen.dart';
-import 'package:quran_library/quran_library.dart';
+import 'package:moflyhoon/core/navigation/app_navigator.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -122,14 +116,7 @@ class HomeScreen extends StatelessWidget {
               Expanded(
                 child: CustomCard(
                   height: 150,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const TasbihScreen(),
-                      ),
-                    );
-                  },
+                  onTap: () => AppNavigator.toTasbih(context),
                   child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -156,14 +143,7 @@ class HomeScreen extends StatelessWidget {
                 child: CustomCard(
                   height: 150,
                   backgroundColor: const Color(0xFF33D176),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const AzkarListScreen(),
-                      ),
-                    );
-                  },
+                  onTap: () => AppNavigator.toAzkarList(context),
                   child: const Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -209,38 +189,19 @@ class HomeScreen extends StatelessWidget {
                 context,
                 Icons.bar_chart,
                 "إحصائيات",
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const StatisticsScreen(),
-                    ),
-                  );
-                },
+                onTap: () => AppNavigator.toStatistics(context),
               ),
               _buildServiceItem(
                 context,
                 Icons.mosque,
                 "أدعية",
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const DuasScreen()),
-                  );
-                },
+                onTap: () => AppNavigator.toDuas(context),
               ),
               _buildServiceItem(
                 context,
                 Icons.access_time,
                 "المواقيت",
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const PrayerTimesScreen(),
-                    ),
-                  );
-                },
+                onTap: () => AppNavigator.toPrayerTimes(context),
               ),
             ],
           ),
@@ -260,20 +221,7 @@ class HomeScreen extends StatelessWidget {
           CustomCard(
             height: 200,
             padding: EdgeInsets.zero,
-            onTap: () {
-              QuranLibrary().jumpToSurah(33); // Jumping to Al-Ahzab
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => QuranLibraryScreen(
-                    parentContext: context,
-                    isDark: true,
-                    appLanguageCode: 'ar',
-                    useDefaultAppBar: true,
-                  ),
-                ),
-              );
-            },
+            onTap: () => AppNavigator.toQuranReader(context, surahNumber: 33),
             child: Stack(
               fit: StackFit.expand,
               children: [

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moflyhoon/features/duas/viewmodels/duas_cubit.dart';
 import 'package:moflyhoon/features/duas/viewmodels/duas_state.dart';
+import 'package:moflyhoon/core/navigation/app_navigator.dart';
 import 'package:moflyhoon/core/widgets/custom_card.dart';
 
 class DuasScreen extends StatefulWidget {
@@ -26,6 +27,10 @@ class _DuasScreenState extends State<DuasScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () => AppNavigator.pop(context),
+        ),
       ),
       body: BlocBuilder<DuasCubit, DuasState>(
         builder: (context, state) {

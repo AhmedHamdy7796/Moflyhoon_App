@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moflyhoon/features/azkar/viewmodels/azkar_cubit.dart';
 import 'package:moflyhoon/features/azkar/viewmodels/azkar_state.dart';
-import 'package:moflyhoon/features/azkar/screens/azkar_details_screen.dart';
+import 'package:moflyhoon/core/navigation/app_navigator.dart';
 import 'package:moflyhoon/core/widgets/custom_card.dart';
 
 class AzkarListScreen extends StatelessWidget {
@@ -22,7 +22,7 @@ class AzkarListScreen extends StatelessWidget {
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => AppNavigator.pop(context),
         ),
         actions: [
           IconButton(
@@ -77,13 +77,7 @@ class AzkarListScreen extends StatelessWidget {
                         child: CustomCard(
                           padding: const EdgeInsets.all(0),
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    AzkarDetailsScreen(title: category.title),
-                              ),
-                            );
+                            AppNavigator.toAzkarDetails(context, category.title);
                           },
                           child: ListTile(
                             contentPadding: const EdgeInsets.all(16),

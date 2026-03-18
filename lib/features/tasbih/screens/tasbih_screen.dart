@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moflyhoon/features/tasbih/viewmodels/tasbih_cubit.dart';
 import 'package:moflyhoon/features/tasbih/viewmodels/tasbih_state.dart';
+import 'package:moflyhoon/core/navigation/app_navigator.dart';
 import 'package:moflyhoon/core/widgets/custom_card.dart';
 import 'package:moflyhoon/features/statistics/viewmodels/statistics_cubit.dart';
 
@@ -33,7 +34,10 @@ class TasbihScreen extends StatelessWidget {
         elevation: 0,
         title: const Text("سبحة رقمية", style: TextStyle(color: Colors.white)),
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () => AppNavigator.pop(context),
+        ),
       ),
       body: BlocBuilder<TasbihCubit, TasbihState>(
         builder: (context, state) {
