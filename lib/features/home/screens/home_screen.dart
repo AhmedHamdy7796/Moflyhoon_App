@@ -55,53 +55,93 @@ class HomeScreen extends StatelessWidget {
               height: 1.2,
             ),
           ),
-          const SizedBox(height: 20),
-
-          // Progress Card
+          // Premium Progress Card
           BlocBuilder<TasbihCubit, TasbihState>(
             builder: (context, state) {
-              double progress = 1.0;
-              int displayCounter = state.counter;
-              if (!state.isFreeMode) {
-                 int m = state.counter % 33;
-                 displayCounter = (m == 0 && state.counter > 0) ? 33 : m;
-                 progress = displayCounter / 33.0;
-              }
+              const int dailyGoal = 100; // Use a more generic goal for progress calculation
+              double progress = (state.counter % dailyGoal) / dailyGoal.toDouble();
+              if (progress == 0 && state.counter > 0) progress = 1.0;
+
               return CustomCard(
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          state.isFreeMode ? "المجموع: ${state.counter}" : "$displayCounter من 33",
-                          style: const TextStyle(
-                            color: Color(0xFF33D176),
-                            fontWeight: FontWeight.bold,
-                          ),
+                        // Left side: Percentage & Info
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "${(progress * 100).toInt()}%",
+                              style: const TextStyle(
+                                color: Color(0xFF33D176),
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const Text(
+                              "مستوى الإنجاز",
+                              style: TextStyle(color: Colors.grey, fontSize: 10),
+                            ),
+                          ],
                         ),
-                        const Text(
-                          "إنجازك اليومي",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
+                        // Right side: Title
+                        const Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              "إنجازك اليومي",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              "واصل ذكر الله يا باغي الخير",
+                              style: TextStyle(color: Colors.grey, fontSize: 12),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                    const Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        "واصل تقدمك في التسابيح",
-                        style: TextStyle(color: Colors.grey, fontSize: 12),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    LinearProgressIndicator(
-                      value: progress,
-                      backgroundColor: const Color(0xFF131B18),
-                      color: const Color(0xFF33D176),
-                      borderRadius: BorderRadius.circular(5),
+                    const SizedBox(height: 20),
+                    // Modern Gradient Progress Bar
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        return Stack(
+                          children: [
+                            Container(
+                              height: 10,
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF131B18),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                            ),
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 600),
+                              height: 10,
+                              width: constraints.maxWidth * progress.clamp(0.0, 1.0),
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [Color(0xFF33D176), Color(0xFF2AAE5D)],
+                                ),
+                                borderRadius: BorderRadius.circular(5),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(0xFF33D176).withOpacity(0.3),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ],
                 ),
